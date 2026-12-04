@@ -1,5 +1,8 @@
-import TaskCard from "../../components/TaskCard";
+import TaskCard from "../components/TaskCard";
 import { headers } from "next/headers";
+
+// Отключаем статическую генерацию, чтобы fetch выполнялся только при открытии страницы
+export const dynamic = 'force-dynamic';
 
 type Task = {
   id: number;
@@ -11,7 +14,6 @@ type Task = {
 };
 
 async function getTasks(): Promise<Task[]> {
-  // Автоматически определяем текущий адрес сервера (localhost или onrender.com)
   const headersList = await headers();
   const host = headersList.get("host");
   const protocol = headersList.get("x-forwarded-proto") || "http";
