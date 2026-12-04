@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { headers } from "next/headers";
 
+// Отключаем статическую генерацию для динамического маршрута
+export const dynamic = 'force-dynamic';
+
 export default async function TaskDetails({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   
-  // Автоматически определяем текущий адрес сервера
   const headersList = await headers();
   const host = headersList.get("host");
   const protocol = headersList.get("x-forwarded-proto") || "http";
