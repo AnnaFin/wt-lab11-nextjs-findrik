@@ -1,9 +1,16 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 
 export default async function TaskDetails({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  
+  // Автоматически определяем текущий адрес сервера
+  const headersList = await headers();
+  const host = headersList.get("host");
+  const protocol = headersList.get("x-forwarded-proto") || "http";
+  const baseUrl = `${protocol}://${host}`;
 
-  const res = await fetch(`http://127.0.0.1:3000/api/tasks/${id}`, {
+  const res = await fetch(`${baseUrl}/api/tasks/${id}`, {
     cache: "no-store",
   });
 
@@ -19,7 +26,6 @@ export default async function TaskDetails({ params }: { params: Promise<{ id: st
     );
   }
 
-  // Если задача найдена
   const task = await res.json();
 
   return (
