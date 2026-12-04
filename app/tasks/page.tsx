@@ -1,4 +1,5 @@
-import TaskCard from "../components/TaskCard";
+import TaskCard from "../../components/TaskCard";
+import { headers } from "next/headers";
 
 type Task = {
   id: number;
@@ -10,7 +11,13 @@ type Task = {
 };
 
 async function getTasks(): Promise<Task[]> {
-  const response = await fetch("http://127.0.0.1:3000/api/tasks", {
+  // Автоматически определяем текущий адрес сервера (localhost или onrender.com)
+  const headersList = await headers();
+  const host = headersList.get("host");
+  const protocol = headersList.get("x-forwarded-proto") || "http";
+  const baseUrl = `${protocol}://${host}`;
+
+  const response = await fetch(`${baseUrl}/api/tasks`, {
     cache: "no-store",
   });
   return response.json();
